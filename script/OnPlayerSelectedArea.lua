@@ -33,7 +33,7 @@ local function OnPlayerSelectedArea(event)
   local message_target
   for _,entity in pairs(event.entities) do
     if entity and entity.valid then
-      if storage.loadedWagonMap[entity.name]then
+      if storage.loadedWagonMap[entity.name] then
         -- Allow unloading of marked-for-deconstruction wagons
         if entity.draw_data.height == 0 then    -- Only select wagons on ground level
           table.insert(selected_loaded_wagons, entity)
@@ -52,8 +52,8 @@ local function OnPlayerSelectedArea(event)
       elseif entity.name == "loading-ramp" then
         table.insert(selected_ramps, entity)
         --game.print("Selected ramp "..tostring(entity))
-      elseif (entity.type == "car" or entity.type == "spider-vehicle") and not entity.to_be_deconstructed()
-          and not entity.prototype.has_flag("not-selectable-in-game") then
+      elseif storage.vehicleMap[entity.name] and not entity.to_be_deconstructed() then
+        -- Exclude non-loadable vehicles from the selection count
         -- Prevent loading of marked-for-deconstruction vehicles
         table.insert(selected_vehicles, entity)
       end
